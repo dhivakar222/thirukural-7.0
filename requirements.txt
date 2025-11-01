@@ -1,0 +1,7 @@
+numpy
+scikit-learn
+pyttsx3
+SpeechRecognition
+PyAudio
+sentence-transformers
+torch

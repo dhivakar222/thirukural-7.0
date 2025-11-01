@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8" />
+  <title>திருக்குறள் 7.0</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: "Noto Sans Tamil", "Segoe UI", sans-serif;
+      background: url("/static/index.png") no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    /* Full Screen Splash */
+    #splash {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 97%;
+      height: 97%;
+      background: url("/static/front.png") no-repeat center center;
+      background-size: cover;
+      z-index: 9999;
+      transition: opacity 1s ease;
+      animation: 2s ease-in-out;
+    }
+
+    @keyframes zoomIn {
+      0% { transform: scale(1.05); opacity: 0.9; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    #main-content {
+      display: none;
+      transition: opacity 1s ease;
+    }
+
+    /* 🧊 Transparent Glass Container */
+    .container {
+      position: relative;
+      max-width: 800px;
+      margin: 80px auto;
+      background: rgba(255, 255, 255, 0);
+      backdrop-filter: blur(15px) saturate(180%) contrast(100%) brightness(1);
+      -webkit-backdrop-filter: blur(15px) saturate(180%) contrast(100%) brightness(1);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      padding: 45px;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .container:hover {
+      transform: scale(1.02);
+    }
+
+    h1 {
+      font-family: 'Mukta Malar', 'Noto Sans Tamil', sans-serif;
+      font-size: 3.4em;
+      color: #1d2580;
+      margin-bottom:0;
+      font-weight: 1300;
+      text-shadow: 0 2px 6px rgba(255, 247, 247, 0.751);
+    }
+     h2 {
+      font-family: 'Mukta Malar', 'Noto Sans Tamil', sans-serif;
+      font-size: 1.4em;
+      color: #000000;
+      margin-bottom:30px;
+      font-weight: 600;
+      text-shadow: 0 2px 6px rgba(255, 247, 247, 0.751);
+    }
+
+    form {        
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    input[type="text"],
+    select {
+      background: #d2fcff;
+      border: 1px solid rgba(0, 94, 255, 0);
+      color: #333333;
+      padding: 8px;
+      font-size: 1.1em;
+      border-radius: 8px;
+      outline: none;
+      width: 40%;
+      transition: 0.3s;
+    }
+
+    input[type="text"]::placeholder { color: rgb(112, 112, 112); }
+    input[type="text"]:focus { border-color: #4c4c4c; box-shadow: 0 0 6px #474747; }
+    select { padding: 10px; font-size: 1em; border-radius: 8px; border: 1px solid #494949; color: #353535; }
+
+    button {
+      padding: 12px 30px;
+      font-size: 1.1em;
+      color: #545353;
+      background: linear-gradient(90deg, hsl(207, 100%, 93%), #87e9ff);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgb(180, 215, 255);
+    }
+
+    button:hover { transform: translateY(-2px); }
+
+    .error { margin-top: 15px; color: #ff5252; font-weight: bold; }
+
+    /* 🔘 Novel-style Navbar */
+    nav {
+      position: fixed;
+      top:0; left:0;
+      width: 95%;
+      display:flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: rgba(200, 200, 200, 0.9); /* ash color */
+      border-bottom-left-radius: 15px;
+      border-bottom-right-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      font-family: 'Mukta Malar', sans-serif;
+    }
+
+    nav .logo {
+      font-weight: 700;
+      font-size: 1.2em;
+      color: #333;
+    }
+
+    nav .menu a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      font-size: 1em;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    nav .menu a:hover {
+      background: #87e9ff;
+      color: #000;
+    }
+
+    @media (max-width: 600px) {
+      .container { margin: 30px 15px; padding: 25px; }
+      input[type="text"] { width: 95%; }
+      nav { flex-direction: column; padding: 10px; }
+      nav .menu a { margin: 10px 0 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 🔥 Full Screen Splash -->
+  <div id="splash"></div>
+
+  <!-- 🌐 Novel-style Navbar -->
+  <nav>
+    <div class="logo">திருக்குறள் 7.0</div>
+    <div class="menu">
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- 🌿 Main Content -->
+  <div id="main-content" style="margin-top:90px;">
+    <div class="container">
+      <h1>திருக்குறள் 7.0</h1>
+      <h2>Where Emotions Meet Wisdom - AI that Connects Feelings to Thirukkural.</h2>
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="உங்கள் கேள்வி" required />
+        <select name="top">
+          <option value="1">Top 1</option>
+          <option value="3" selected>Top 3</option>
+          <option value="5">Top 5</option>
+        </select>
+        <button type="submit">தேடு</button>
+      </form>
+
+      {% if error %}
+        <div class="error">{{ error }}</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- ⏱️ Splash Timer -->
+  <script>
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        const splash = document.getElementById("splash");
+        splash.style.opacity = "0";
+        setTimeout(() => {
+          splash.style.display = "none";
+          document.getElementById("main-content").style.display = "block";
+          document.body.style.overflow = "auto";
+        }, 1000);
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
+

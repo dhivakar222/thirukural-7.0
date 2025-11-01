@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8" />
+  <title>முடிவு - {{ query }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: "Noto Sans Tamil", "Segoe UI", sans-serif;
+      background: url('/static/index.png') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+    .container {
+      max-width: 900px;
+      margin: 60px auto;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      padding: 40px;
+      text-align: left;
+    }
+    h1 {
+      font-size: 1.8em;
+      color: #1a237e;
+      text-align: center;
+    }
+    .back {
+      display: inline-block;
+      margin: 20px 0;
+      font-size: 1em;
+      text-decoration: none;
+      color: #1976d2;
+      font-weight: 500;
+    }
+    .back:hover {
+      text-decoration: underline;
+    }
+    .card {
+      background: rgba(250, 250, 250, 0.9);
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      padding: 20px;
+      margin-bottom: 25px;
+      transition: 0.3s;
+    }
+    .card:hover {
+      background: rgba(241, 248, 255, 0.9);
+      transform: scale(1.01);
+    }
+    .meta, .field {
+      font-size: 1em;
+      margin-bottom: 10px;
+    }
+    .field {
+      color: #333;
+    }
+    .chapter {
+      background: rgba(255, 255, 255, 0.6);
+      border-left: 4px solid #1a237e;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      font-size: 1.05em;
+      color: #1a237e;
+    }
+    .chapter em {
+      color: #555;
+      font-size: 0.9em;
+    }
+    .tamil {
+      font-size: 1.2em;
+      color: #000;
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+    .english {
+      margin-top: 10px;
+      color: #333;
+      font-style: italic;
+    }
+    .english strong,
+    .field strong {
+      color: #111;
+      font-weight: bold;
+    }
+    .score {
+      float: right;
+      font-size: 0.9em;
+      color: #777;
+    }
+    .reason {
+      margin-top: 15px;
+      font-size: 1em;
+      color: #1a237e;
+      font-style: italic;
+      background: #e8f0fe;
+      padding: 10px;
+      border-radius: 8px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #888;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>{{ query }} - தேடல் முடிவுகள்</h1>
+    <a class="back" href="/">← புதிய தேடல்</a>
+
+    {% if results %}
+      <div class="results">
+        {% for r in results %}
+          <div class="card">
+            <div class="meta">
+              <strong>குறள் எண்:</strong> {{ r.Number }}
+              {% if r.score %}
+                <span class="score">Score: {{ '%.3f'|format(r.score) }}</span>
+              {% endif %}
+            </div>
+
+            <!-- 🌸 Chapter Name Display -->
+            {% if r.chapter_tamil %}
+              <div class="chapter">
+                <strong>அதிகாரம்:</strong> {{ r.chapter_tamil }} 
+                <br>
+                <em>{{ r.chapter_english }}</em>
+              </div>
+            {% endif %}
+
+            <p class="tamil">{{ r.Line1 }}</p>
+            <p class="tamil">{{ r.Line2 }}</p>
+
+            <p class="english"><strong>In English:</strong> {{ r.Translation }}</p>
+
+            <div class="field"><strong>கலைஞரின் உரை:</strong> {{ r.mk }}</div>
+            <div class="field"><strong>மு.வரதராஜரின் உரை:</strong> {{ r.mv }}</div>
+            <div class="field"><strong>சாலமன் பாப்பையாவின் உரை:</strong> {{ r.sp }}</div>
+            <div class="field"><strong>ஜி.யு.போப்பின் உரை:</strong> {{ r.explanation }}</div>
+
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card" style="text-align:center; background: rgba(255, 240, 240, 0.9); color: #c62828;">
+        <p style="font-size:1.2em; font-weight:bold; margin:10px 0;">எந்த குறளும் கிடைக்கவில்லை.</p>
+        <p>தயவுசெய்து வேறு கேள்வியுடன் முயற்சிக்கவும்.</p>
+      </div>
+    {% endif %}
+
+    <footer>
+      <small> Tirukkural RAG Engine • Powered by Flask & RAG • Built by <strong>Dhivakar Sriram</strong></small>
+    </footer>
+  </div>
+</body>
+</html>
+
